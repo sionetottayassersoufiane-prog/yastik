@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gestion · Yastik</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/gestion.js"></script>
+</head>
+<body>
+  <header class="topbar"><div class="wrap navigation"><a class="brand" href="/"><span class="brand-mark" aria-hidden="true">Y</span>yastik.</a><a href="/">Retour à la boutique</a><button class="text-button" id="logout" type="button" hidden>Se déconnecter</button></div></header>
+  <main class="wrap admin">
+    <div class="section-heading"><div><p class="eyebrow">Espace propriétaire</p><h1>Gestion de la boutique</h1></div></div>
+    <p id="admin-notice" class="form-message" role="status"></p>
+    <div class="admin-login" id="login-panel">
+      <h2>Connexion</h2>
+      <form id="login"><label>Mot de passe<input name="password" type="password" autocomplete="current-password" required></label><button class="button primary" type="submit">Ouvrir la gestion</button></form>
+    </div>
+    <div id="dashboard" hidden>
+      <section aria-labelledby="orders-title"><h2 id="orders-title">Commandes</h2><div id="orders" class="admin-list"></div></section>
+      <section aria-labelledby="products-title"><div class="section-heading"><h2 id="products-title">Produits et stock</h2><button class="button primary" type="button" id="new-product">Ajouter un produit</button></div><div id="admin-products" class="admin-list"></div></section>
+    </div>
+  </main>
+  <dialog aria-labelledby="product-form-title" id="product-dialog"><div class="dialog-body">
+    <div class="dialog-head"><h2 id="product-form-title">Modifier le produit</h2><button class="close" type="button" data-close aria-label="Fermer">×</button></div>
+    <form id="product-form">
+      <label>Nom<input name="name" required minlength="2" maxlength="90"></label>
+      <div class="form-columns"><label>Catégorie<select name="category"></select></label><label>Visuel<select name="image"></select></label></div>
+      <div class="form-columns"><label>Prix (FCFA)<input type="number" name="price" min="1" max="10000000" required></label><label>Stock<input type="number" name="stock" min="0" max="100000" required></label></div>
+      <label>Description<textarea name="description" required minlength="2" maxlength="400" rows="3"></textarea></label>
+      <label class="check-label"><input type="checkbox" name="active"> Visible en boutique</label>
+      <p class="form-message" id="product-notice" role="alert"></p><button class="button primary" type="submit">Enregistrer le produit</button>
+    </form>
+  </div></dialog>
+</body>
+</html>

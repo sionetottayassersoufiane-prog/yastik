@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Yastik, boutique de démonstration pour les objets du quotidien. Catalogue, commandes et suivi.">
+  <title>Yastik — La boutique du quotidien</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/shop.js"></script>
+</head>
+<body>
+  <a class="skip" href="#catalogue">Aller au catalogue</a>
+  <header class="topbar">
+    <div class="wrap navigation">
+      <a class="brand" href="/" aria-label="Yastik, accueil"><span class="brand-mark" aria-hidden="true">Y</span>yastik.</a>
+      <nav aria-label="Navigation principale"><a href="#catalogue">Catalogue</a><button class="text-button" type="button" data-open="tracking">Suivi de commande</button></nav>
+      <button class="cart-button" type="button" data-open="cart">Panier <span id="cart-count">0</span></button>
+    </div>
+  </header>
+  <main>
+    <section class="wrap hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow">La boutique du quotidien</p>
+        <h1 id="hero-title">Moins d’objets.<br><em>Mieux choisis.</em></h1>
+        <p>De la maison au prochain trajet, retrouve des accessoires utiles, des objets bien pensés et une sélection tech à portée de main.</p>
+        <a class="button primary" href="#catalogue">Explorer le catalogue</a>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="photo photo-casque hero-main"></div>
+        <div class="photo photo-gourde hero-inset"></div>
+      </div>
+    </section>
+    <div class="wrap service-strip"><span>Livraison à Ouagadougou</span><span>Retrait sur place</span><span>Paiement à la réception</span></div>
+    <section class="wrap catalogue" id="catalogue" aria-labelledby="catalogue-title">
+      <div class="section-heading">
+        <div><p class="eyebrow">À découvrir</p><h2 id="catalogue-title">Le catalogue</h2></div>
+        <label class="search">Rechercher un produit<input id="search" type="search" placeholder="Ex. casque, sac, lampe"></label>
+      </div>
+      <div class="filter-row"><div class="pills" id="categories" aria-label="Catégories"></div><p id="result-count" aria-live="polite"></p></div>
+      <div class="product-grid" id="products"><p role="status">Chargement du catalogue…</p></div>
+    </section>
+  </main>
+  <footer class="footer"><div class="wrap footer-inner"><a class="brand" href="/">yastik.</a><p>Boutique de démonstration · Catalogue illustratif</p><a href="/gestion">Espace de gestion</a></div></footer>
+  <div class="toast" id="toast" role="status" hidden></div>
+
+  <dialog id="detail" aria-labelledby="detail-title"><div class="dialog-body" id="detail-content"></div></dialog>
+  <dialog id="cart" aria-labelledby="cart-title">
+    <div class="dialog-body">
+      <div class="dialog-head"><h2 id="cart-title">Ton panier</h2><button type="button" class="close" data-close aria-label="Fermer le panier">×</button></div>
+      <div id="cart-items"></div>
+      <form id="checkout" hidden>
+        <h3>Récupérer ta commande</h3>
+        <div class="form-columns"><label>Nom<input name="name" minlength="2" maxlength="90" autocomplete="name" required></label><label>Téléphone<input name="phone" minlength="8" maxlength="30" type="tel" autocomplete="tel" required></label></div>
+        <label>Mode de réception<select name="method"><option value="pickup">Retrait sur place</option><option value="delivery">Livraison à Ouagadougou</option></select></label>
+        <label id="address-field" hidden>Quartier et adresse<input name="address" minlength="5" maxlength="200" autocomplete="street-address"></label>
+        <div id="totals" class="totals"></div>
+        <p class="minor">Paiement à la réception. Pour cette démo, utilise des coordonnées fictives.</p>
+        <p class="form-message" id="checkout-message" role="alert"></p>
+        <button class="button primary" type="submit">Confirmer la commande</button>
+      </form>
+      <div id="confirmation" hidden></div>
+    </div>
+  </dialog>
+  <dialog id="tracking" aria-labelledby="tracking-title">
+    <div class="dialog-body">
+      <div class="dialog-head"><h2 id="tracking-title">Suivre une commande</h2><button class="close" type="button" data-close aria-label="Fermer le suivi">×</button></div>
+      <form id="tracking-form">
+        <label>Référence<input name="reference" placeholder="YS-000000000000" minlength="15" maxlength="15" required></label>
+        <label>Téléphone de la commande<input name="phone" minlength="8" maxlength="30" type="tel" required></label>
+        <button class="button primary" type="submit">Vérifier le statut</button>
+      </form>
+      <div id="tracking-result" aria-live="polite"></div>
+    </div>
+  </dialog>
+</body>
+</html>

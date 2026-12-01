@@ -1,0 +1,12 @@
+{
+  "name": "yastik",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "start": "node server.js",
+    "admin": "node admin-cli.js",
+    "test": "node --test shop.test.js"
+  }
+}
